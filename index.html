@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("medtarget_color_scheme");
+      document.querySelector('meta[name="color-scheme"]').content =
+        (savedScheme === "light" || savedScheme === "dark") ? savedScheme : "light dark";
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#0D6E6E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MedTarget">
+  <meta name="description" content="MedTarget — Cross-device pharmaceutical sales quota, target, and doctor delivery tracker.">
+  <title>MedTarget</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar" id="top-bar"></header>
+
+    <!-- Main Layout: Sidebar (desktop) + Content -->
+    <div class="layout-body">
+      <nav class="side-nav" id="side-nav" aria-label="Primary navigation"></nav>
+
+      <main class="main-content" id="app-main" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Tab Bar (mobile/compact) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div class="toast-region" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input type="file" id="import-file-input" accept=".json,application/json" class="visually-hidden" aria-hidden="true" tabindex="-1">
+
+  <!-- Native Modal Dialogs -->
+  <dialog id="dialog-quota" closedby="any" aria-labelledby="dialog-quota-title"></dialog>
+  <dialog id="dialog-quota-item" closedby="any" aria-labelledby="dialog-quota-item-title"></dialog>
+  <dialog id="dialog-catalog" closedby="any" aria-labelledby="dialog-catalog-title"></dialog>
+  <dialog id="dialog-delivery" closedby="any" aria-labelledby="dialog-delivery-title"></dialog>
+  <dialog id="dialog-settings" closedby="any" aria-labelledby="dialog-settings-title"></dialog>
+  <dialog id="dialog-confirm" closedby="any" aria-labelledby="dialog-confirm-title"></dialog>
+</body>
+</html>
